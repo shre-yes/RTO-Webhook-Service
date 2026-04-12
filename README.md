@@ -43,7 +43,7 @@ Delivery failures and Return-to-Origin (RTO) events are a massive challenge for 
 
 ### 1. Clone the project
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/shre-yes/RTO-Webhook-Service
 cd rto-webhook-service
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
