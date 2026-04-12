@@ -1,19 +1,20 @@
 # RTO Webhook → Telegram Notifier
 
+Receives carrier delivery-failure webhook events and sends structured RTO alerts to a Telegram channel.
+
 ## Table of Contents
 - [About the Project](#about-the-project)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Installation](#installation)
 - [Usage](#usage)
-- [Demo](#demo)
+- [Video Demo](#video-demo)
 - [Project Structure](#project-structure)
 - [Approach & Challenges](#approach--challenges)
 - [Testing](#testing)
 - [Future Improvements](#future-improvements)
-- [How to Contribute](#how-to-contribute)
-- [License](#license)
-- [Contact](#contact)
+- [License](license)
+
 
 ## About the Project
 Receives carrier delivery-failure webhook events and sends structured RTO alerts to a Telegram channel. Built with FastAPI + Pydantic + httpx.
@@ -28,7 +29,7 @@ Delivery failures and Return-to-Origin (RTO) events are a massive challenge for 
 - **Data Validation**: Strict Pydantic models to ensure payload integrity.
 - **Local Tunnelling Support**: Configured to work seamlessly with `ngrok` for real-time webhooks during development.
 
-## 🛠️ Tech Stack
+## Tech Stack
 | Component | Technology |
 | :--- | :--- |
 | **Language** | Python 3.10+ |
@@ -145,23 +146,24 @@ rto-webhook-service/
 └── README.md
 ```
 
+## Video Demo
+
+[Watch Demo](https://github.com/shre-yes/RTO-Webhook-Service/releases/download/v.1.0/RTO.webhook-notifier.mp4)
+
+
 ## Approach & Challenges
 **Approach:** We chose FastAPI for its built-in Pydantic validation and fast async capabilities. Telegram was chosen over Slack or email for cost-efficiency and instant delivery push notifications on mobile devices, ensuring support agents address issues faster.  
 **Challenges:** Handling webhook latency gracefully without backing up the carrier API was solved using background tasks or async concurrent HTTP requests. Ensuring secure secret management and signature validation to avoid fake webhook invocations was another primary focus.
 
 ## Testing
 
-### Manual curl test
+### Run the test-bench (requires running server + real Telegram token)
 ```bash
-curl -s -X POST http://localhost:8000/webhook \
-  -H "Content-Type: application/json" \
-  -d '{
-    "awb": "FX2948201",
-    "reason": "customer_unavailable",
-    "attempt": 2,
-    "client": "BoAt",
-    "value": 3200
-  }' | python -m json.tool
+# Local
+python test-bench.py
+
+# Against ngrok URL
+python test-bench.py --url https://abc123.ngrok-free.app
 ```
 
 ### 🌐 Manual testing with ReqBin (Browser-based)
@@ -202,3 +204,6 @@ Expected response:
 ## Future Improvements
 - Build an internal dashboard showing analytics for RTO reasons and specific carriers.
 - Expand platform support to Slack or WhatsApp Business API.
+
+## 📝 License
+Distributed under the MIT License. See `LICENSE` for more information.
